@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Patashala</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.75rem;">📚</span>
+                <span>Patashala</span>
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{/}">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">⚠️</div>
+                <h1 style="font-size: 2rem; font-weight: 700; color: var(--danger); margin-bottom: 0.5rem;">Error</h1>
+                <p style="color: var(--gray-600);">Something went wrong</p>
+            </div>
+
+            <div th:if="${error}" class="alert alert-error">
+                <span>⚠️</span>
+                <div>
+                    <strong>Error:</strong> <span th:text="${error}"></span>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <a th:href="@{/}" class="btn btn-primary btn-lg">Return to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

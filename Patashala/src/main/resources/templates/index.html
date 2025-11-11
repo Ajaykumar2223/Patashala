@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patashala - Professional E-Learning Platform</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.75rem;">📚</span>
+                <span>Patashala</span>
+            </a>
+            <div class="navbar-links">
+                <div th:if="${loggedIn}">
+                    <span style="color: var(--gray-600);">Welcome, <strong style="color: var(--gray-900);" th:text="${username}"></strong></span>
+                    <span th:if="${isAdmin}" class="badge badge-admin">Admin</span>
+                    <a th:href="@{/logout}">Logout</a>
+                    <span th:if="${isAdmin}">
+                        <a th:href="@{/admin}">Dashboard</a>
+                        <a th:href="@{/courses/create}" class="btn btn-primary btn-sm">+ Create Course</a>
+                    </span>
+                </div>
+                <div th:unless="${loggedIn}">
+                    <a th:href="@{/login}">Login</a>
+                    <a th:href="@{/register}" class="btn btn-primary btn-sm">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Welcome to Patashala</h1>
+            <p class="page-subtitle">Transform your learning journey with our comprehensive e-learning platform</p>
+        </div>
+
+        <div th:if="${courses != null and !courses.isEmpty()}">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-size: 1.75rem; font-weight: 600; color: var(--gray-900);">Available Courses</h2>
+                <span th:if="${isAdmin}">
+                    <a th:href="@{/courses/create}" class="btn btn-primary">Create New Course</a>
+                </span>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card" th:each="course : ${courses}">
+                    <h3 class="course-title" th:text="${course.title}">Course Title</h3>
+                    <p class="course-description" th:text="${course.description}">Course description goes here...</p>
+                    <div class="action-buttons">
+                        <a th:href="@{'/courses/view/' + ${course.id}}" class="btn btn-primary">View Course →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div th:if="${courses == null or courses.isEmpty()}" class="card">
+            <div class="empty-state">
+                <div class="empty-state-icon">📖</div>
+                <h3>No courses available yet</h3>
+                <p>New courses will appear here soon. Check back later!</p>
+                <div th:if="${isAdmin}" class="mt-3">
+                    <a th:href="@{/courses/create}" class="btn btn-primary">Create Your First Course</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

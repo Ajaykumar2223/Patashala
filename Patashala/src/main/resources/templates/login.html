@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Patashala</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.75rem;">📚</span>
+                <span>Patashala</span>
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{/register}">Don't have an account? <strong>Sign up</strong></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1 style="font-size: 2rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.5rem;">Welcome Back</h1>
+                <p style="color: var(--gray-600);">Sign in to continue your learning journey</p>
+            </div>
+
+            <div th:if="${error}" class="alert alert-error">
+                <span>⚠️</span>
+                <div>
+                    <strong>Error:</strong> <span th:text="${error}"></span>
+                </div>
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" required placeholder="Enter your username" autofocus />
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required placeholder="Enter your password" />
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Sign In</button>
+                </div>
+            </form>
+
+            <div class="text-center mt-3" style="padding-top: 1.5rem; border-top: 1px solid var(--gray-200);">
+                <p style="color: var(--gray-600);">Don't have an account? 
+                    <a th:href="@{/register}" style="color: var(--primary); font-weight: 600; text-decoration: none;">Create one here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

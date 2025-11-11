@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Patashala</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.75rem;">📚</span>
+                <span>Patashala</span>
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{/}">Home</a>
+                <a th:href="@{/courses/create}" class="btn btn-primary btn-sm">+ Create Course</a>
+                <a th:href="@{/logout}">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Admin Dashboard</h1>
+            <p class="page-subtitle">Manage your e-learning platform with comprehensive analytics</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" th:text="${totalCourses}">0</div>
+                <div class="stat-label">Total Courses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${totalMaterials}">0</div>
+                <div class="stat-label">Course Materials</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${totalQuizzes}">0</div>
+                <div class="stat-label">Quizzes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${totalUsers}">0</div>
+                <div class="stat-label">Registered Users</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Quick Actions</h2>
+            </div>
+            <div class="action-buttons">
+                <a th:href="@{/courses/create}" class="btn btn-primary">Create New Course</a>
+                <a th:href="@{/courses}" class="btn btn-outline">Manage Courses</a>
+                <a th:href="@{/quizzes}" class="btn btn-outline">Manage Quizzes</a>
+                <a th:href="@{/}" class="btn btn-outline">View All Courses</a>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-200);">
+                <p style="color: var(--gray-600); font-size: 0.875rem;">
+                    <strong>Tip:</strong> To create a quiz, navigate to a course and click "Create Quiz" from the course view page.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Courses</h2>
+            </div>
+            <div class="table-container" style="padding: 0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="course : ${courses}">
+                            <td style="color: var(--gray-500); font-weight: 600;" th:text="${course.id}"></td>
+                            <td><strong style="color: var(--gray-900);" th:text="${course.title}"></strong></td>
+                            <td style="color: var(--gray-600);" th:text="${course.description}"></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a th:href="@{'/courses/view/' + ${course.id}}" class="btn btn-primary btn-sm">View</a>
+                                    <a th:href="@{'/materials/upload?courseId=' + ${course.id}}" class="btn btn-success btn-sm">Upload</a>
+                                    <a th:href="@{'/quizzes/create?courseId=' + ${course.id}}" class="btn btn-secondary btn-sm">Quiz</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Quizzes</h2>
+            </div>
+            <div class="table-container" style="padding: 0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Course</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="quiz : ${quizzes}">
+                            <td style="color: var(--gray-500); font-weight: 600;" th:text="${quiz.id}"></td>
+                            <td><strong style="color: var(--gray-900);" th:text="${quiz.title}"></strong></td>
+                            <td>
+                                <a th:href="@{'/courses/view/' + ${quiz.courseId}}" style="color: var(--primary); text-decoration: none;">
+                                    <span th:each="course : ${courses}" th:if="${course.id == quiz.courseId}" th:text="${course.title}"></span>
+                                    <span th:if="${#lists.isEmpty(courses)}" th:text="${quiz.courseId}"></span>
+                                </a>
+                            </td>
+                            <td style="color: var(--gray-600); font-size: 0.875rem;" th:text="${quiz.createdAt}"></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a th:href="@{'/quizzes/view/' + ${quiz.id}}" class="btn btn-primary btn-sm">View</a>
+                                    <a th:href="@{'/quizzes/edit/' + ${quiz.id}}" class="btn btn-secondary btn-sm">Edit</a>
+                                    <form th:action="@{'/quizzes/delete/' + ${quiz.id}}" method="post" style="display:inline">
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this quiz?')">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">All Users</h2>
+            </div>
+            <div class="table-container" style="padding: 0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}">
+                            <td style="color: var(--gray-500); font-weight: 600;" th:text="${user.id}"></td>
+                            <td><strong style="color: var(--gray-900);" th:text="${user.username}"></strong></td>
+                            <td style="color: var(--gray-600);" th:text="${user.fullName ?: 'N/A'}"></td>
+                            <td>
+                                <span th:if="${user.role == 'ADMIN'}" class="badge badge-admin" th:text="${user.role}">ADMIN</span>
+                                <span th:if="${user.role == 'STUDENT'}" class="badge badge-student" th:text="${user.role}">STUDENT</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${quiz.title} + ' - Quiz Details'">Quiz Details</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.75rem;">📚</span>
+                <span>Patashala</span>
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{'/courses/view/' + ${course.id}}">Course: <span th:text="${course.title}"></span></a>
+                <a th:href="@{/quizzes}">All Quizzes</a>
+                <span th:if="${isAdmin}">
+                    <a th:href="@{'/quizzes/edit/' + ${quiz.id}}" class="btn btn-secondary btn-sm">Edit Quiz</a>
+                    <a th:href="@{/admin}">Dashboard</a>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h1 class="card-title" th:text="${quiz.title}">Quiz Title</h1>
+                    <p style="color: var(--gray-600); margin-top: 0.5rem; font-size: 0.95rem;">Total Questions: <strong th:text="${#lists.size(questions)}"></strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Questions</h2>
+            </div>
+            <div th:if="${questions != null and !questions.isEmpty()}">
+                <div th:each="question, iterStat : ${questions}" class="question-card">
+                    <div class="question-number">Question <span th:text="${iterStat.count}"></span></div>
+                    <p style="font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--gray-900); font-weight: 500;" th:text="${question.questionText}"></p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div th:if="${question.options != null and !question.options.isEmpty()}">
+                            <strong style="color: var(--gray-700); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Options</strong>
+                            <div style="padding: 0.75rem; background: var(--gray-50); border-radius: var(--radius); margin-top: 0.5rem; border-left: 3px solid var(--info);" th:text="${question.options}"></div>
+                        </div>
+                        <div>
+                            <strong style="color: var(--gray-700); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Correct Answer</strong>
+                            <div style="padding: 0.75rem; background: #f0fdf4; border-radius: var(--radius); margin-top: 0.5rem; border-left: 3px solid var(--success);" th:text="${question.correctAnswer}"></div>
+                        </div>
+                        <div>
+                            <strong style="color: var(--gray-700); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Points</strong>
+                            <div style="padding: 0.75rem; background: #eff6ff; border-radius: var(--radius); margin-top: 0.5rem; border-left: 3px solid var(--primary); text-align: center; font-weight: 600;" th:text="${question.points}"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div th:if="${questions == null or questions.isEmpty()}" class="empty-state" style="padding: 2rem;">
+                <div class="empty-state-icon">❓</div>
+                <h3>No questions in this quiz yet</h3>
+                <p>Questions will appear here once added</p>
+            </div>
+        </div>
+
+        <div th:unless="${isAdmin}" class="card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border: none;">
+            <div style="text-align: center; color: white;">
+                <p style="margin-bottom: 1.5rem; font-size: 1.125rem;">Ready to test your knowledge?</p>
+                <a th:href="@{'/quizzes/take/' + ${quiz.id}}" class="btn" style="background: white; color: var(--primary); font-size: 1.125rem; padding: 1rem 2rem; font-weight: 600;">Take Quiz</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

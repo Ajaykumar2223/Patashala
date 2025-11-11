@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${course.title} + ' - Patashala'">Course Details</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.75rem;">📚</span>
+                <span>Patashala</span>
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{/}">Home</a>
+                <a th:href="@{/courses}">All Courses</a>
+                <span th:if="${isAdmin}">
+                    <a th:href="@{/admin}">Dashboard</a>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h1 class="card-title" th:text="${course.title}">Course Title</h1>
+                    <p style="color: var(--gray-600); margin-top: 0.5rem; font-size: 0.95rem;">Course ID: <span th:text="${course.id}"></span></p>
+                </div>
+            </div>
+            <div class="card-body">
+                <h3 style="font-size: 1rem; font-weight: 600; color: var(--gray-700); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">About This Course</h3>
+                <p style="font-size: 1.125rem; line-height: 1.8; color: var(--gray-700);" th:text="${course.description}"></p>
+            </div>
+        </div>
+
+        <div th:if="${loggedIn}">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📄 Course Materials</h2>
+                    <div th:if="${isAdmin}">
+                        <a th:href="@{'/materials/upload?courseId=' + ${course.id}}" class="btn btn-primary btn-sm">+ Upload Material</a>
+                    </div>
+                </div>
+                <div th:if="${materials != null and !materials.isEmpty()}">
+                    <div th:each="material : ${materials}" class="material-item">
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem;">
+                                <span style="font-size: 1.25rem;">📎</span>
+                                <strong style="color: var(--gray-900);" th:text="${material.filename}"></strong>
+                            </div>
+                            <div style="color: var(--gray-500); font-size: 0.875rem; margin-left: 2rem;" th:text="${material.uploadedAt}"></div>
+                        </div>
+                        <div class="action-buttons">
+                            <a th:href="@{'/materials/download/' + ${material.id}}" class="btn btn-success btn-sm">Download</a>
+                            <span th:if="${isAdmin}">
+                                <form th:action="@{'/materials/delete/' + ${material.id}}" method="post" style="display:inline">
+                                    <input type="hidden" name="courseId" th:value="${course.id}" />
+                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this material?')">Delete</button>
+                                </form>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div th:if="${materials == null or materials.isEmpty()}" class="empty-state" style="padding: 2rem;">
+                    <div class="empty-state-icon">📁</div>
+                    <h3>No materials uploaded yet</h3>
+                    <p>Course materials will appear here once uploaded</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📝 Quizzes</h2>
+                    <div th:if="${isAdmin}">
+                        <a th:href="@{'/quizzes/create?courseId=' + ${course.id}}" class="btn btn-primary btn-sm">+ Create Quiz</a>
+                    </div>
+                </div>
+                <div th:if="${quizzes != null and !quizzes.isEmpty()}">
+                    <div th:each="quiz : ${quizzes}" class="material-item">
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem;">
+                                <span style="font-size: 1.25rem;">📝</span>
+                                <strong style="color: var(--gray-900);" th:text="${quiz.title}"></strong>
+                            </div>
+                            <div style="color: var(--gray-500); font-size: 0.875rem; margin-left: 2rem;" th:text="${quiz.createdAt}"></div>
+                        </div>
+                        <div class="action-buttons">
+                            <a th:href="@{'/quizzes/take/' + ${quiz.id}}" class="btn btn-primary btn-sm">Take Quiz</a>
+                        </div>
+                    </div>
+                </div>
+                <div th:if="${quizzes == null or quizzes.isEmpty()}" class="empty-state" style="padding: 2rem;">
+                    <div class="empty-state-icon">📝</div>
+                    <h3>No quizzes available yet</h3>
+                    <p>Quizzes will appear here once created</p>
+                </div>
+            </div>
+        </div>
+        <div th:unless="${loggedIn}" class="card">
+            <div class="alert alert-info">
+                <span>ℹ️</span>
+                <div>
+                    <strong>Login Required:</strong> Please <a th:href="@{/login}" style="color: var(--info); font-weight: 600;">sign in</a> to access course materials and quizzes.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

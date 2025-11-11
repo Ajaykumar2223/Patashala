@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - Patashala</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.75rem;">📚</span>
+                <span>Patashala</span>
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{'/courses/view/' + ${course.id}}">Back to Course</a>
+                <a th:href="@{/}">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="result-card">
+            <h1 style="color: white; margin-bottom: 1rem; font-size: 2rem;">Quiz Results</h1>
+            <h2 style="color: rgba(255,255,255,0.95); font-size: 1.25rem; margin-bottom: 1.5rem; font-weight: 400;" th:text="${quiz.title}">Quiz Title</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem;">Course: <strong th:text="${course.title}"></strong></p>
+            <div class="result-score" th:text="${score} + ' / ' + ${totalPoints}">Score</div>
+            <div style="font-size: 1.5rem; color: rgba(255,255,255,0.95); font-weight: 600;">
+                <span th:text="${#numbers.formatDecimal((score * 100.0 / totalPoints), 1, 1)}">0</span>% Correct
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Question Review</h2>
+            </div>
+            <div th:each="question, iterStat : ${questions}" class="question-card">
+                <div class="question-number">Question <span th:text="${iterStat.count}"></span></div>
+                <p style="font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--gray-900); font-weight: 500;" th:text="${question.questionText}"></p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <strong style="color: var(--gray-700); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Your Answer</strong>
+                        <div style="padding: 0.75rem; background: var(--gray-100); border-radius: var(--radius); margin-top: 0.5rem; border-left: 3px solid var(--gray-400);" th:text="${userAnswers[iterStat.index]}"></div>
+                    </div>
+                    <div>
+                        <strong style="color: var(--gray-700); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Correct Answer</strong>
+                        <div style="padding: 0.75rem; background: #f0fdf4; border-radius: var(--radius); margin-top: 0.5rem; border-left: 3px solid var(--success);" th:text="${correctAnswers[iterStat.index]}"></div>
+                    </div>
+                </div>
+                <div th:if="${userAnswers[iterStat.index] != null and userAnswers[iterStat.index].equalsIgnoreCase(correctAnswers[iterStat.index])}" 
+                     class="alert alert-success" style="margin: 0;">
+                    <span>✓</span>
+                    <div><strong>Correct!</strong> You answered this question correctly.</div>
+                </div>
+                <div th:unless="${userAnswers[iterStat.index] != null and userAnswers[iterStat.index].equalsIgnoreCase(correctAnswers[iterStat.index])}" 
+                     class="alert alert-error" style="margin: 0;">
+                    <span>✗</span>
+                    <div><strong>Incorrect</strong> The correct answer is shown above.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <div class="action-buttons" style="justify-content: center;">
+                <a th:href="@{'/courses/view/' + ${course.id}}" class="btn btn-primary btn-lg">Back to Course</a>
+                <a th:href="@{/}" class="btn btn-outline btn-lg">Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

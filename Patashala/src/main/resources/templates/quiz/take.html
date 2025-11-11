@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${quiz.title} + ' - Take Quiz'">Take Quiz</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.75rem;">📚</span>
+                <span>Patashala</span>
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{'/courses/view/' + ${course.id}}">← Back to Course</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h1 class="card-title" th:text="${quiz.title}">Quiz Title</h1>
+                    <p style="color: var(--gray-600); margin-top: 0.5rem; font-size: 0.95rem;">Course: <strong th:text="${course.title}"></strong></p>
+                </div>
+            </div>
+        </div>
+
+        <form th:action="@{'/quizzes/submit/' + ${quiz.id}}" method="post">
+            <div th:each="question, iterStat : ${questions}" class="question-card">
+                <div class="question-number">Question <span th:text="${iterStat.count}"></span> of <span th:text="${#lists.size(questions)}"></span></div>
+                <p style="font-size: 1.125rem; margin-bottom: 1.5rem; color: var(--gray-900); font-weight: 500;" th:text="${question.questionText}"></p>
+                <div th:if="${question.options != null and !question.options.isEmpty()}" class="alert alert-info" style="margin-bottom: 1.5rem;">
+                    <span>💡</span>
+                    <div>
+                        <strong>Options:</strong> <span th:text="${question.options}"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Your Answer</label>
+                    <input type="text" th:name="'answers'" class="form-control" required placeholder="Type your answer here" />
+                </div>
+            </div>
+            
+            <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border: none;">
+                <div style="text-align: center; color: white;">
+                    <p style="margin-bottom: 1rem; font-size: 1.125rem;">Ready to submit? Review your answers before proceeding.</p>
+                    <button type="submit" class="btn" style="background: white; color: var(--primary); font-size: 1.125rem; padding: 1rem 2rem; font-weight: 600;">Submit Quiz</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
